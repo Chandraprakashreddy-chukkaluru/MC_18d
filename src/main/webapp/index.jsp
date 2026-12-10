@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DEVOPS Fire</title>
+<title>MC DEVOPS - Snowfall</title>
 
 <style>
 * {
@@ -21,34 +21,42 @@ body {
     overflow: hidden;
     background: radial-gradient(
         circle at center,
-        #581000,
-        #1a0500 55%,
-        #000 100%
+        #173b63,
+        #07182e 60%,
+        #000814 100%
     );
 }
 
-/* Animated fire background */
-.fire {
+/* Snowfall background */
+.snow {
     position: absolute;
     inset: 0;
-    background:
-        radial-gradient(ellipse at 50% 100%,
-        #ff4500 0%, transparent 45%),
-        radial-gradient(ellipse at 20% 100%,
-        #ff8c00 0%, transparent 35%),
-        radial-gradient(ellipse at 80% 100%,
-        #ff2200 0%, transparent 40%);
-    animation: fireGlow 2s infinite alternate;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 1;
 }
 
-@keyframes fireGlow {
-    from {
-        filter: brightness(0.8);
-        transform: scale(1);
+.snowflake {
+    position: absolute;
+    top: -20px;
+    color: white;
+    user-select: none;
+    animation: snowfall linear infinite;
+    text-shadow: 0 0 10px #fff,
+                 0 0 20px #add8e6;
+}
+
+@keyframes snowfall {
+    0% {
+        transform: translateY(-10vh) translateX(0);
+        opacity: 0;
     }
-    to {
-        filter: brightness(1.6);
-        transform: scale(1.08);
+    10% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(110vh) translateX(80px);
+        opacity: 0.3;
     }
 }
 
@@ -64,28 +72,28 @@ h1 {
 
     background: linear-gradient(
         180deg,
-        #fff7b0,
-        #ffae00,
-        #ff4500,
-        #b30000
+        #ffffff,
+        #bdeaff,
+        #69caff,
+        #2476b9
     );
 
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
 
-    filter: drop-shadow(0 0 15px #ff4500)
-            drop-shadow(0 0 35px #ff2200);
+    filter: drop-shadow(0 0 15px #75d5ff)
+            drop-shadow(0 0 35px #168cff);
 
-    animation: flicker 1.5s infinite alternate;
+    animation: snowGlow 2s infinite alternate;
 }
 
-@keyframes flicker {
-    0% {
-        filter: drop-shadow(0 0 10px #ff4500);
+@keyframes snowGlow {
+    from {
+        filter: drop-shadow(0 0 10px #75d5ff);
     }
-    100% {
-        filter: drop-shadow(0 0 30px #ffae00)
-                drop-shadow(0 0 60px #ff2200);
+    to {
+        filter: drop-shadow(0 0 30px #ffffff)
+                drop-shadow(0 0 60px #168cff);
     }
 }
 
@@ -93,23 +101,67 @@ h1 {
     position: absolute;
     top: 62%;
     z-index: 2;
-    color: #ffcc99;
+    color: #c8eeff;
     font-family: Arial, sans-serif;
     letter-spacing: 6px;
     font-size: 14px;
+    text-align: center;
+}
+
+/* Responsive subtitle */
+@media(max-width: 600px) {
+    .subtitle {
+        font-size: 10px;
+        letter-spacing: 3px;
+        width: 100%;
+    }
+
+    h1 {
+        letter-spacing: 5px;
+    }
 }
 </style>
 </head>
 
 <body>
 
-<div class="fire"></div>
+<div class="snow" id="snow"></div>
 
 <h1>MC DEVOPS</h1>
 
 <div class="subtitle">
     AUTOMATE • DEPLOY • INNOVATE DevOps
 </div>
+
+<script>
+const snowContainer = document.getElementById("snow");
+
+const snowflakes = 100;
+
+for (let i = 0; i < snowflakes; i++) {
+
+    const snowflake = document.createElement("div");
+
+    snowflake.className = "snowflake";
+    snowflake.innerHTML = "❄";
+
+    snowflake.style.left = Math.random() * 100 + "vw";
+
+    snowflake.style.fontSize =
+        (Math.random() * 15 + 8) + "px";
+
+    snowflake.style.animationDuration =
+        (Math.random() * 8 + 5) + "s";
+
+    snowflake.style.animationDelay =
+        (Math.random() * 10) + "s";
+
+    snowflake.style.opacity =
+        Math.random();
+
+    snowContainer.appendChild(snowflake);
+}
+</script>
 
 </body>
 </html>
